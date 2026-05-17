@@ -7,7 +7,6 @@ import (
 
 type PostService interface {
 	Create(cmd CreatePostCommand) (*post.Post, error)
-	UpdateTitle(cmd UpdateTitleCommand) (*post.Post, error)
 }
 
 type postService struct {

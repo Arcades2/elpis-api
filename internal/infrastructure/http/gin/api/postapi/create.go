@@ -22,7 +22,7 @@ func (h *postHandler) CreatePost(ctx *gin.Context) {
 	postService := getPostServiceFromContext(ctx)
 
 	post, err := postService.Create(post.CreatePostCommand{
-		Title:    req.Title,
+		URL:      req.URL,
 		Content:  req.Content,
 		AuthorID: userID,
 	})
@@ -33,7 +33,7 @@ func (h *postHandler) CreatePost(ctx *gin.Context) {
 
 	response := CreatePostResponse{
 		ID:       post.ID,
-		Title:    post.Title,
+		URL:      post.URL,
 		Content:  post.Content,
 		AuthorID: post.AuthorID,
 	}
@@ -42,13 +42,13 @@ func (h *postHandler) CreatePost(ctx *gin.Context) {
 }
 
 type CreatePostRequest struct {
-	Title   string `json:"title" binding:"required"`
+	URL     string `json:"url" binding:"required"`
 	Content string `json:"content" binding:"required"`
 }
 
 type CreatePostResponse struct {
 	ID       uint   `json:"id"`
-	Title    string `json:"title"`
+	URL      string `json:"url"`
 	Content  string `json:"content"`
 	AuthorID uint   `json:"author_id"`
 }

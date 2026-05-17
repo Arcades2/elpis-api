@@ -5,12 +5,25 @@ import (
 )
 
 func (s *postService) Create(cmd CreatePostCommand) (*post.Post, error) {
-	_, err := s.userReader.GetByID(cmd.AuthorID)
+	u, err := s.userReader.GetByID(cmd.AuthorID)
 	if err != nil {
 		return nil, err
 	}
 
-	post, err := post.NewPost(cmd.Title, cmd.Content, cmd.AuthorID)
+	if u == nil {
+		return nil, post.ErrPostAuthorNotFound
+	}
+
+	todayPost, err := s.reader.GetTodayPost(cmd.AuthorID)
+	if err != nil {
+		return nil, err
+	}
+
+	if todayPost != nil {
+		return nil, post.ErrAlreadyPostedToday
+	}
+
+	post, err := post.NewPost(cmd.URL, cmd.Content, cmd.AuthorID)
 	if err != nil {
 		return nil, err
 	}
@@ -24,7 +37,7 @@ func (s *postService) Create(cmd CreatePostCommand) (*post.Post, error) {
 }
 
 type CreatePostCommand struct {
-	Title    string
+	URL      string
 	Content  string
 	AuthorID uint
 }

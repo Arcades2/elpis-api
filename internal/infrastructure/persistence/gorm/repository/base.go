@@ -1,6 +1,8 @@
 package repository
 
 import (
+	"errors"
+
 	"app/internal/domain/common"
 
 	"gorm.io/gorm"
@@ -36,6 +38,9 @@ func (r *Repository[T]) FindByID(id uint) (T, error) {
 	err := r.db.First(&entity, id).Error
 	if err != nil {
 		var zero T
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return zero, nil
+		}
 		return zero, err
 	}
 

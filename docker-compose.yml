@@ -2,7 +2,7 @@ version: "3.9"
 services:
   app:
     image: cosmtrek/air
-    container_name: go-app
+    container_name: elpis-api
     working_dir: /app
     volumes:
       - .:/app
@@ -14,11 +14,11 @@ services:
       - DB_PORT=5432
       - DB_USER=postgres
       - DB_PASSWORD=postgres
-      - DB_NAME=postgres
+      - DB_NAME=appdb
 
   postgres:
     image: postgres:15
-    container_name: postgres
+    container_name: elpis-postgres
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres

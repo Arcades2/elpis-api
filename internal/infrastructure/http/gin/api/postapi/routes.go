@@ -13,7 +13,6 @@ func RegisterPostRoutes(router *gin.RouterGroup, db *gorm.DB) {
 
 	router.POST("/posts", h.CreatePost)
 	router.GET("/posts/:id", h.GetPostByID)
-	router.PATCH("/posts/:id/title", h.UpdatePostTitle)
 }
 
 type postHandler struct{}

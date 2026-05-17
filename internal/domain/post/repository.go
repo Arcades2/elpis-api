@@ -4,4 +4,5 @@ import "app/internal/domain/common"
 
 type PostRepository interface {
 	common.Repository[*Post]
+	FindTodayPostByAuthorID(authorID uint) (*Post, error)
 }

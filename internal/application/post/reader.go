@@ -6,6 +6,7 @@ import (
 
 type PostReaderService interface {
 	GetByID(ID uint) (*post.Post, error)
+	GetTodayPost(authorID uint) (*post.Post, error)
 }
 
 type postReaderService struct {

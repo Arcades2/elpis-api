@@ -43,3 +43,5 @@ func (r *Registry) AllCodes() []ErrorCode {
 	}
 	return out
 }
+
+var DomainErrorRegistry = NewRegistry()

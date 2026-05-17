@@ -26,7 +26,7 @@ func (h *postHandler) GetPostByID(ctx *gin.Context) {
 
 	response := PostResponseDTO{
 		ID:       post.ID,
-		Title:    post.Title,
+		URL:      post.URL,
 		Content:  post.Content,
 		AuthorID: post.AuthorID,
 	}
@@ -36,7 +36,7 @@ func (h *postHandler) GetPostByID(ctx *gin.Context) {
 
 type PostResponseDTO struct {
 	ID       uint   `json:"id"`
-	Title    string `json:"title"`
+	URL      string `json:"url"`
 	Content  string `json:"content"`
 	AuthorID uint   `json:"author_id"`
 }
